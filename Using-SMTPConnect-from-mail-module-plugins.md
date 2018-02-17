@@ -60,3 +60,40 @@ the step is same with sending plain text email, if you want to send html content
 msg = MessageBuilder()
 msg.sender('amru.rosyada@gmail.com').sendTo(['myfriends@gmail.com', 'yourfriends@gmail.com']).subject('this is test email').attachText('<html><h1>this is sending html content</h1></html>', mimeType='html')
 ```
+
+### sending image as attachment
+
+we can use the attachImage method from the MessageBuilder
+
+```
+# create message builder
+msg = MessageBuilder()
+msg.sender('amru.rosyada@gmail.com').sendTo(['myfriends@gmail.com', 'yourfriends@gmail.com']).subject('this is test email').attachText('check out this image').attachImage('/home/amru/wallpaper/wall.jpg').attachImage('/home/amru/wallpaper/wall.png')
+```
+
+### sending Audio as attachment
+
+we can use the attachAudio method from the MessageBuilder
+
+```
+msg = MessageBuilder()
+msg.sender('amru.rosyada@gmail.com').sendTo(['myfriends@gmail.com', 'yourfriends@gmail.com']).subject('this is test email').attachText('check out this audio dude!').attachAudio('/home/amru/wallpaper/sound.ogg').attachImage('/home/amru/wallpaper/bing.mp3')
+```
+
+### sending message as attachment
+
+we can also sending other message as attachment
+
+```
+msg = MessageBuilder()
+msg.sender('amru.rosyada@gmail.com').sendTo(['myfriends@gmail.com', 'yourfriends@gmail.com']).subject('this is test email').attachText('check out this message!').attachMessage(otherMessageObject)
+```
+
+### sending unknown file as attachment
+
+if we don't know about the file, just like lazy guy we can use attachBase which auto handle the mime and the file type during sending the message
+
+```
+msg = MessageBuilder()
+msg.sender('amru.rosyada@gmail.com').sendTo(['myfriends@gmail.com', 'yourfriends@gmail.com']).subject('this is test email').attachText('check out this pdf file dude!').attachBase('/home/amru/wallpaper/thefile.pdf')
+```
