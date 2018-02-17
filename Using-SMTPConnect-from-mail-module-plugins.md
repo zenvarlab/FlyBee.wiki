@@ -1,0 +1,52 @@
+### import the module
+
+```
+from plugins.mail import SMTPConnect, MessageBuilder
+```
+
+### add smtp configuration on appconfig.py
+
+in this case I use the google gmail, if you use it turn on less secure application if you plan not using ssl on mail setting [https://support.google.com/accounts/answer/6010255?hl=en](https://support.google.com/accounts/answer/6010255?hl=en)
+
+if you don't know about port, just leave it to zero value, and the script will auto find default startdart port for the protocol
+
+if you plan to use ssl connection please specify the certfile and keyfile
+
+if you just want to connect using standart tls just leave blank the certfile and keyfile
+
+```
+def smtpOptions(self):
+        return {
+            'mailer_1':{
+                'server':'smtp.gmail.com',
+                'port':0,
+                'user':'amru.rosyada@gmail.com',
+                'password':'mysefretpassword',
+                'ssl':{
+                    'certfile':None,
+                    'keyfile':None
+                }
+            }
+        }
+```
+
+### sending plain text email
+
+```
+from plugins.mail import SMTPConnect, MessageBuilder
+
+# initialize smtp
+smtp = SMTPConnect()
+# connect using configuration mailer_1 from appconfig smtpOptions
+smtp.connect('mailer_1')
+
+# create message builder
+msg = MessageBuilder()
+msg.sender('amru.rosyada@gmail.com').sendTo(['myfriends@gmail.com', 'yourfriends@gmail.com']).subject('this is test email').attachText('this is plain text message will sent your friens and myfriends')
+
+# sending the email
+smtp.sendMessage(msg)
+
+# clean up after sending the email
+smtp.quit()
+```
