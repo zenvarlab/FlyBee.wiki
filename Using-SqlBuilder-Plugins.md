@@ -3,7 +3,7 @@ Tested with:
 - MariaDB
 - MySQL
 
-# import the plugins
+### import the plugins
 
 ```
 from plugins.sql_builder import SqlBuilder
