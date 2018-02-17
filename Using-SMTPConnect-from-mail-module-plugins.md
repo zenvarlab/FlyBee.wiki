@@ -8,7 +8,7 @@ from plugins.mail import SMTPConnect, MessageBuilder
 
 in this case I use the google gmail, if you use it turn on less secure application if you plan not using ssl on mail setting [https://support.google.com/accounts/answer/6010255?hl=en](https://support.google.com/accounts/answer/6010255?hl=en)
 
-if you don't know about port, just leave it to zero value, and the script will auto find default startdart port for the protocol
+if you don't know about port, just leave it to zero value, and the script will auto find default standart port for the protocol
 
 if you plan to use ssl connection please specify the certfile and keyfile
 
@@ -49,4 +49,14 @@ smtp.sendMessage(msg)
 
 # clean up after sending the email
 smtp.quit()
+```
+
+### sending html email
+
+the step is same with sending plain text email, if you want to send html content change the mimeType to 'html'
+
+```
+# create message builder
+msg = MessageBuilder()
+msg.sender('amru.rosyada@gmail.com').sendTo(['myfriends@gmail.com', 'yourfriends@gmail.com']).subject('this is test email').attachText('<html><h1>this is sending html content</h1></html>', mimeType='html')
 ```
