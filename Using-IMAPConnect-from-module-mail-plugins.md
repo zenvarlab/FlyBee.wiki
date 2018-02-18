@@ -1,0 +1,1 @@
+The configuration is rather same with [SMTP](https://github.com/zenvarlab/FlyBee/wiki/Using-SMTPConnect-from-mail-module-plugins) protocol, but in IMAP we use data caching for retrieved email.
