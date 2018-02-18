@@ -35,10 +35,11 @@ def smtpOptions(self):
 ```
 from plugins.mail import SMTPConnect, MessageBuilder
 
-# initialize smtp
-smtp = SMTPConnect()
-# connect using configuration mailer_1 from appconfig smtpOptions
-smtp.connect('mailer_1')
+# initialize smtp with mailer_1
+smtp = SMTPConnect('mailer_1')
+
+# connect using selected configuration above
+smtp.connect()
 
 # create message builder
 msg = MessageBuilder()
