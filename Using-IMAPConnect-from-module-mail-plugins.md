@@ -52,3 +52,33 @@ def imapOptions(self):
         }
 ```
 
+### using IMAPConnect
+
+```
+# import the module
+from plugins.mail import IMAPConnect
+
+# initialize whict configuration should we use
+imap = IMAPConnect('imap1')
+
+# then just connect to the imap server
+imap.connect()
+```
+
+### before starting retrieving email
+
+we need to select which mailbox to be retrieved
+
+```
+# the default is using 'INBOX', and just call
+imap.selectMailbox()
+
+# to view available mailbox we can retrive list of mailbox using
+imap.mailboxList()
+
+# to choose other mailbox just call
+imap.selectMailbox(mailbox='your mailbox')
+
+# default readonly is False, we can change the value using
+imap.selectMailbox(mailbox='your mailbox', readonly=True)
+```
