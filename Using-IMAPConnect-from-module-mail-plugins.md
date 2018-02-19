@@ -199,6 +199,36 @@ if we want to change or modify the email we should send command using the store 
 store command is depend on the standard imap command [https://tools.ietf.org/html/rfc3501](https://tools.ietf.org/html/rfc3501)
 and here some useful example from this blog how to use the imap command [https://busylog.net/telnet-imap-commands-note/](https://busylog.net/telnet-imap-commands-note/)
 
+the IMAPConnect contain **storeCommand(emailId, command, flaglist)** for sending store command:
+- emailId is the email id
+- command is FLAG command should be +FLAG or -FLAG optionally with suffix SILENT
+- flaglist is the flag to be applied with +FLAG or -FLAG, example: \\Deleted \\Seen \\Answered etc
+
+ex:
+- STORE 1:* +FLAGS \Seen     set read all emails
+- STORE 1:* -FLAGS \Seen     set unread all emails
+- STORE 10:100 +FLAGS \Seen  set as read emails from 10 to 100(sequence number range)
+- STORE 22 +FLAGS \Deleted   set as deleted email 22 (twenty-second email)
+- STORE 22 -FLAGS \Deleted   restore, undelete ... email n. 22 in mailbox
+
 ```
-sdf
+# set read all emails
+imap.storeCommand('1:*', '+FLAG', '\Seen')
+imap.expunge()
+
+# set unread all emails
+imap.storeCommand('1:*', '-FLAG', '\Seen')
+imap.expunge()
+
+# set as read emails from 10 to 100(sequence number range)
+imap.storeCommand('10:100', '-FLAG', '\Seen')
+imap.expunge()
+
+# set as deleted email id 22
+imap.storeCommand('22', '+FLAG', '\Deleted')
+imap.expunge()
+
+# set as undeleted email id 22
+imap.storeCommand('22', '-FLAG', '\Deleted')
+imap.expunge()
 ```
