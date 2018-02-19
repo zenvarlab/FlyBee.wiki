@@ -155,3 +155,39 @@ output of fetchContent should be look like this:
     }
 }
 ```
+
+### using MessageFilterBuilder for filtering the email
+
+```
+from plugins.mail import IMAPConnect, MessageFilterBuilder
+
+imap = IMAPConnect('imap1')
+imap.connect()
+
+filter = MessageFilterBuilder()
+result = imap.search(filter.since('06-jul-2016').answered().text('registration').sender('joe@monster.inc').create())
+```
+
+the filter **filter.since('06-jul-2016').answered().text('registration').sender('joe@monster.inc').create()** mean retrieve the mailbox since date 06-jul-2016 which message already answered and text contain registration and the sender is from joe@monster.inc
+
+the available filter in the MessageFilterBuilder is:
+- before(date)
+- since(date)
+- on(date)
+- subject(text)
+- body(text)
+- text(text)
+- sender(text)
+- ccTo(cc_addr) -> if ccTo more than one address should be separated with space ex: joe@monster.inc hart@monster.inc
+- bccTo(bcc_addr)
+- seen()
+- unseen()
+- answered()
+- unanswered()
+- deleted()
+- undeleted()
+- draft()
+- undraft()
+- flagged()
+- unflagged()
+- create() -> create the builder, must be call when pass to the search filter and will clear all filter buffer command
