@@ -191,3 +191,14 @@ the available filter in the MessageFilterBuilder is:
 - flagged()
 - unflagged()
 - create() -> create the builder, must be call when pass to the search filter and will clear all filter buffer command
+
+### using store command
+
+if we want to change or modify the email we should send command using the store command and don't forget to call the expunge() after modify the store command to apply and commit the modified email to the server.
+
+store command is depend on the standard imap command [https://tools.ietf.org/html/rfc3501](https://tools.ietf.org/html/rfc3501)
+and here some useful example from this blog how to use the imap command [https://busylog.net/telnet-imap-commands-note/](https://busylog.net/telnet-imap-commands-note/)
+
+```
+sdf
+```
