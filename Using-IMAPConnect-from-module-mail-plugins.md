@@ -82,3 +82,76 @@ imap.selectMailbox(mailbox='your mailbox')
 # default readonly is False, we can change the value using
 imap.selectMailbox(mailbox='your mailbox', readonly=True)
 ```
+
+### searching from the mailbox
+
+search command will return list of the email id rather than email num => ['123', '543', '7856']
+
+```
+# show all the email id from the mailbox
+imap.search('ALL')
+
+# show answered email id since 06-jul-2016
+imap.search('ANSWERED SINCE "06-jul-2016"')
+```
+
+### fetching data using email id
+
+```
+# fetch the header only
+imap.fetchHeader('123')
+
+# default fetach header will not re retrieve if already cached but if we want to force overwrite the cache
+imap.fetchHeader('123', overwrite=True)
+
+# fetch the email content
+imap.fetchContent('1234')
+
+# fetch the email content with all the attachment
+imap.fetchContent('1234', downloadAttachment=True)
+
+# if we want to overwrite the cache
+imap.fetchContent('1234', downloadAttachment=True, overwrite=True)
+```
+
+output fetchHeader should be look like this:
+
+```
+{
+    'code': 'ok',
+    'message': 'Succsess load /Volumes/DATASDHC/Project/DNEXTS/FlyBee.git/application/myApplication/cached_data/mail/amru.rosyada@gmail.com/42908/42908', 
+    'data': 
+    {
+        'id': '42908', 
+        'from': 'Twitter <notify@twitter.com>', 
+        'to': 'Amru Rosyada <amru.rosyada@gmail.com>', 
+        'cc': None,
+        'bcc': None, 
+        'subject': '@r0syada, check out the notifications you have on Twitter', 
+        'date': 'Sun, 18 Feb 2018 15:05:15 +0000'
+    }
+}
+```
+
+output of fetchContent should be look like this:
+
+```
+{
+    'code': 'ok', 
+    'message': 'Succsess load /Volumes/DATASDHC/Project/DNEXTS/FlyBee.git/application/myApplication/cached_data/mail/amru.rosyada@gmail.com/42908/42908', 
+    'data': 
+    {
+        'id': '42908', 
+        'from': 'Twitter <notify@twitter.com>', 
+        'to': 'Amru Rosyada <amru.rosyada@gmail.com>', 
+        'cc': None,
+        'bcc': None, 
+        'subject': '@r0syada, check out the notifications you have on Twitter', 
+        'date': 'Sun, 18 Feb 2018 15:05:15 +0000', 
+        'text': 'Twitter ....', 
+        'attachment': [], 
+        'inline_attachment': [], 
+        'html': '<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional //EN" .... </html>'
+    }
+}
+```
