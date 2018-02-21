@@ -146,3 +146,31 @@ sql = SqlBuilder()
 sql.select('users.name, job.name, users.id').fromTable('job').rightJoin('users', 'users.id=job.uid').create()
 => SELECT users.name, job.name, users.id FROM job RIGHT JOIN users ON users.id=job.uid
 ```
+
+### using insert
+
+```
+sql = SqlBuilder()
+sql.insert('users', ('a', 'b'), (1, 'yes')).create()
+=> INSERT INTO users (a,b) VALUES (1, 'yes')
+
+# for insert multiple values
+sql.insert('users', ('a', 'b'), ((1, '3'), (1, '6'), (1, '8'))).create()
+=> INSERT INTO users (a,b,c) VALUES ((1,2,'yes'),(1,2,'yes'))
+```
+
+### using update
+
+```
+sql = SqlBuilder()
+sql.update('users', ('a', 'b'), (1, 'yes')).create()
+=> UPDATE users SET a = 1, b = 'yes'
+```
+
+### using delete
+
+```
+sql = SqlBuilder()
+sql.delete('users').where('uid=1')
+=> DELETE FROM users WHERE uid=1
+```
