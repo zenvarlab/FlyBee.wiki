@@ -156,7 +156,7 @@ sql.insert('users', ('a', 'b'), (1, 'yes')).create()
 
 # for insert multiple values
 sql.insert('users', ('a', 'b'), ((1, '3'), (1, '6'), (1, '8'))).create()
-=> INSERT INTO users (a,b,c) VALUES ((1,2,'yes'),(1,2,'yes'))
+=> INSERT INTO users (a,b,c) VALUES (1,2,'yes'),(1,2,'yes')
 ```
 
 ### using update
