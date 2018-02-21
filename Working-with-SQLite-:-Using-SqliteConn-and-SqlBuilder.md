@@ -1,0 +1,1 @@
+[Sqlite](https://www.sqlite.org/index.html) is non server side database that will serve local database using single file as data storage
