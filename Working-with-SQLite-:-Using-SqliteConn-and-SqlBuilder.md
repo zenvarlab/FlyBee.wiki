@@ -159,7 +159,7 @@ conn = SqliteConn('conn1')
 sqlb = SqlBuilder()
 
 # insert example
-sqlb.insert('Users', 'userid, username', ((1, 'amru'), (2, 'joe'), (3, 'don')))
+sqlb.insert('Users', ('userid', 'username'), ((1, 'amru'), (2, 'joe'), (3, 'don')))
 result = conn.execute(sqlb.create())
 if result.get('code') == SqliteConn.CODE_OK:
     print('Message ok from the result {}'.format(result.get('message')))
