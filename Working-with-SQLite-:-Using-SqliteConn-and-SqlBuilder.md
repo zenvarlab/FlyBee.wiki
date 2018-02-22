@@ -1,5 +1,7 @@
 [Sqlite](https://www.sqlite.org/index.html) is non server side database that will serve local database using single file as data storage. This data model is good for personal blogging engine, standalone application and intranet application that no require lot of connection. But it's possible to create large application using sqlite but we need to tweak the sqlite engine using available pragma or using multi file management structure with async feature.
 
+not recommended using AUTO INCREMENT in sqlite, because it will affect to performance and many overhead on query execution also high memory usage
+
 ### Database configuration
 The database connection configuration is in appconfig.py:
 
