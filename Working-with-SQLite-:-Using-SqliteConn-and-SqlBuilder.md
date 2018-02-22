@@ -96,3 +96,99 @@ from models.sqlite_example.example_create_table import CreateTableExample
 conn = SqliteConn('conn1')
 conn.createTable(CreateTableExample())
 ```
+
+### Query using SqliteConn
+
+we can pass raw query into execute, fetchAll, fetchOne method
+
+```
+# import the sqlite connection
+from plugins.dbconn import SqliteConn
+
+
+# call the creation
+conn = SqliteConn('conn1')
+
+
+# insert example
+result = conn.execute('''INSERT INTO Users (userid, username) VALUES (1, 'amru'), (2, 'joe'), (3, 'don')''')
+if result.get('code') == SqliteConn.CODE_OK:
+    print('Message ok from the result {}'.format(result.get('message')))
+
+else:
+    print('Message fail from the result {}'.format(result.get('message')))
+
+
+# fetch list of user
+result = conn.fetchAll('''SELECT (userid, username) FROM Users''')
+if result.get('code') == SqliteConn.CODE_OK:
+    print('Message ok from the result {}'.format(result.get('message')))
+    data = result.get('data')
+    for row in data:
+        print('value of {} is {}'.format(row['userid'], row['username']))
+
+else:
+    print('Message fail from the result {}'.format(result.get('message')))
+
+
+# fetch only one of data
+result = conn.fetchOne('''SELECT (userid, username) FROM Users WHERE userid=1''')
+if result.get('code') == SqliteConn.CODE_OK:
+    print('Message ok from the result {}'.format(result.get('message')))
+    row = result.get('data')
+    print('value of {} is {}'.format(row['userid'], row['username']))
+
+else:
+    print('Message fail from the result {}'.format(result.get('message')))
+```
+
+[we can also using the SqlBuilder class from sql_builder module](https://github.com/zenvarlab/FlyBee/wiki/Using-SqlBuilder-Plugins)
+
+````
+# import the sql builder
+from plugins.sql_builder import SqlBuilder
+
+# import the sqlite connection
+from plugins.dbconn import SqliteConn
+
+
+# call the creation
+conn = SqliteConn('conn1')
+
+# create sql builder
+sqlb = SqlBuilder()
+
+# insert example
+sqlb.insert('Users', 'userid, username', ((1, 'amru'), (2, 'joe'), (3, 'don')))
+result = conn.execute(sqlb.create())
+if result.get('code') == SqliteConn.CODE_OK:
+    print('Message ok from the result {}'.format(result.get('message')))
+
+else:
+    print('Message fail from the result {}'.format(result.get('message')))
+
+
+# fetch list of user
+sqlb.select('userid, username').fromTable('Users')
+result = conn.fetchAll(sqlb.create())
+if result.get('code') == SqliteConn.CODE_OK:
+    print('Message ok from the result {}'.format(result.get('message')))
+    data = result.get('data')
+    for row in data:
+        print('value of {} is {}'.format(row['userid'], row['username']))
+
+else:
+    print('Message fail from the result {}'.format(result.get('message')))
+
+
+# fetch only one of data
+sqlb.select('userid, username').fromTable('Users').where('userid=1')
+result = conn.fetchOne(sqlb.create())
+if result.get('code') == SqliteConn.CODE_OK:
+    print('Message ok from the result {}'.format(result.get('message')))
+    row = result.get('data')
+    print('value of {} is {}'.format(row['userid'], row['username']))
+
+else:
+    print('Message fail from the result {}'.format(result.get('message')))
+````
