@@ -34,12 +34,12 @@ def databaseOptions(self):
 
 ### usage of MongoDbConn
 
+The MongoDbConn('conn1').connect() will return MongoClient object see [pymongo](https://api.mongodb.com/python/current/tutorial.html)
+
 ```
 # import mongo conn
 from plugins.dbconn import MongoDbConn
 
 # connect to mongo conn1
-# the MongoDbConn('conn1').connect() will return MongoClient object see [pymongo](https://api.mongodb.com/python/current/tutorial.html)
 conn = MongoDbConn('conn1').connect()
-
 ```
