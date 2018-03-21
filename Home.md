@@ -191,7 +191,7 @@ class Shared():
     def data(self):
 
         data = {
-            'page_title':'FlyBee Grayscale - Start Bootstrap Theme',
+            'page_title':'FlyBee Reactjs Sample',
             }
 
         return data
@@ -225,7 +225,7 @@ class Shared():
 shared.py contain resource to shared accorss application, in the code above contain data() and clientScripts() shared resource.
 
 the data() as you can see it called from the sources/home.py that will be pass to the template data.
-the clientScripts() is contain definition of meta, link and javascript will be used for the templates, we can see that reactjs_sample containt the link, meta and script definition. This clientScripts() is called from templates/html/grayscale/header.html
+the clientScripts() is contain definition of meta, link and javascript will be used for the templates, we can see that reactjs_sample containt the link, meta and script definition. This clientScripts() is called from templates/html/reactjs_sample/header.html
 
 ```
 % from shared import Shared
@@ -234,22 +234,22 @@ the clientScripts() is contain definition of meta, link and javascript will be u
         <title>{{data.get('page_title')}}</title>
 
         <!-- add meta -->
-        % grayscaleTheme = Shared().clientScripts().get('grayscale')
-        % for link in grayscaleTheme.get('meta'):
-        <meta {{!link}}>
+        % scripts = Shared().clientScripts().get('reactjs_sample')
+        % for meta in scripts.get('meta'):
+        <meta {{!meta}}>
         % end
 
         <!-- add client link -->
-        % for link in grayscaleTheme.get('link'):
+        % for link in scripts.get('link'):
         <link {{!link}}>
         % end
 
         <!-- add client script -->
-        % for script in grayscaleTheme.get('script'):
+        % for script in scripts.get('script'):
         <script {{!script}}></script>
         % end
     </head>
-    <body id="page-top">
+    <body>
 ```
 
 from this case we can create separate resource that useable from accross the aplication context. But the structure is not restricted you can modify like what you want to do :-D.
@@ -280,6 +280,116 @@ class AppConfig():
         ]
 
 
+    def databaseOptions(self):
+
+        return {
+            'sqlite':{
+                'conn1':{
+                    'pragma':['foreign_keys=1', 'case_sensitive_like=1', 'auto_vacuum=1'],
+                    'dbfile':os.path.sep.join((os.getcwd(), 'cached_data', 'sqlite', 'example.db'))
+                }
+            },
+            'mariadb':{
+                'conn1':{
+                    'host':'127.0.0.1',
+                    'port':3306,
+                    'user':'',
+                    'password':'',
+                    'db':'',
+                    # see mysql_ssl_set() mysql documentation
+                    # ssl conn
+                    'ssl':{
+                        'ca':None, # not require cert and key
+                        'capath':None,
+                        'cert':None,
+                        'key':None,
+                        'cipher':None
+                    }
+                }
+            },
+            'postgre':{
+                'conn1':{
+                    'host':'127.0.0.1',
+                    'port':5432,
+                    'user':'',
+                    'password':'',
+                    'db':'',
+                    # ssl conn
+                    'ssl':{
+                        'sslrootcert':None, # not required sslcert and sslkey
+                        'sslcert':None,
+                        'sslkey':None
+                    }
+                }
+            },
+            'mongodb':{
+                'conn1':{
+                    'host':'127.0.0.1',
+                    'port':27017,
+                    'user':'',
+                    'password':'',
+                    # ssl conn
+                    'ssl':{
+                        'ssl_certfile':None,
+                        'ssl_keyfile':None,
+                        'ssl_pem_passphrase':None
+                    }
+                }
+            }
+        }
+
+
+    def imapOptions(self):
+
+        return {
+            'imap1':{
+                'server':'imap.gmail.com',
+                'port':None,
+                'user':'',
+                'password':'',
+                'ssl':{
+                    'certfile':None,
+                    'keyfile':None,
+                    'password':None
+                },
+                'data_dir':os.path.sep.join((os.getcwd(), 'cached_data', 'mail'))
+            }
+        }
+
+
+    def smtpOptions(self):
+        '''
+        you can add multiple email configuration (smtp)
+        {
+            'config1':{
+                'server':'smtp.gmail.com',
+                'port':None,
+                'user':'',
+                'password':'',
+                'ssl':{
+                    'certfile':None,
+                    'keyfile':None,
+                    'password':None
+                }
+            }
+        }
+        '''
+
+        return {
+            'smtp1':{
+                'server':'',
+                'port':None,
+                'user':'',
+                'password':'',
+                'ssl':{
+                    'certfile':None,
+                    'keyfile':None,
+                    'password':None
+                }
+            }
+        }
+
+
     def sessionOptions(self):
         '''
         control session
@@ -287,11 +397,11 @@ class AppConfig():
         
         return {
             'default_max_age':604800,
-            'data_dir':os.path.sep.join([os.getcwd(), 'plugins', 'session_data'])
+            'data_dir':os.path.sep.join((os.getcwd(), 'cached_data', 'session_data')),
         }
 
 
-    def severOptions(self):
+    def serverOptions(self):
         '''
         default server option
         '''
@@ -323,8 +433,8 @@ class AppConfig():
         from sources.home import Home
 
         return [
-            # serving static file
-            ['/contents/<filename:path>', 'GET', lambda filename: static_file(filename, root=os.path.sep.join([os.getcwd(), 'contents']))],
+            # serving static file from each templates
+            ['/templates/<filename:path>', 'GET', lambda filename: static_file(filename, root=os.path.sep.join([os.getcwd(), 'templates', 'contents']))],
 
             # home index test
             ['/', ['GET'], Home().index],
@@ -342,7 +452,6 @@ class AppConfig():
         return [
             Session().CleanExpiredSession
         ]
-        
 ```
 
 the appDependency(self) section is your list of dependency, will be installed using pip tool automatic and sync if target deployment is not meet the dependency.
