@@ -90,7 +90,7 @@ let we use the myApplication and myApplication2 as example, the apps that alread
 
 Ok, let look inside the myApplication folder:
 
-![alt text](https://raw.githubusercontent.com/zenvarlab/image-asset/master/Screen%20Shot%202018-02-15%20at%2006.55.06.jpg "struct")
+![alt text](https://raw.githubusercontent.com/zenvarlab/image-asset/master/Screen%20Shot%202018-03-21%20at%2016.13.22.png "struct")
 
 #### The main folder:
 - plugins : this folder contain our library that not direct control to UI, like encryption, Oauth to thirdparty login, database access library, etc.
