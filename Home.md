@@ -43,6 +43,31 @@ you will have two application myApplication and myApplication2 under application
 python app.py --start myApplication
 ```
 
+#### if can directly start and stop the application without application name parameter if we already set the default app
+
+```
+python app.py --default myApplication2
+```
+
+#### after set the default application can directly start and stop the application using --startdefault and --stopdefault
+
+```
+python app.py --startdefault
+python app.py --stopdefault
+```
+
+#### to show the default application, we can use this command
+
+```
+python app.py --showdefault
+```
+
+#### to show available application, we can use this command
+
+```
+python app.py --showapps
+```
+
 the command above will run your application on default port 8080, you can also change the configuration but we will talk deeper in other section.
 
 #### now after application running you just need to point the browser to [http://localhost:8080](http://localhost:8080)
